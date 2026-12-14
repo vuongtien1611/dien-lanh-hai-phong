@@ -1,0 +1,80 @@
+/* Topbar + header */
+.topbar { background: var(--navy-deep); color: #B9CBEE; font-size: .8rem; }
+.topbar .container { display: flex; justify-content: space-between; gap: 20px; min-height: 40px; align-items: center; }
+.topbar ul { display: flex; gap: 26px; align-items: center; }
+.topbar li { display: flex; gap: 8px; align-items: center; }
+.topbar .ico { color: var(--secondary); }
+.topbar a { color: #fff; font-weight: 600; }
+
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--border); transition: box-shadow .3s, background-color .3s; }
+.site-header.is-stuck { box-shadow: 0 10px 30px -14px rgba(8,31,92,.22); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--header-h); transition: height .3s var(--ease); }
+.brand { display: block; flex: none; }
+.brand img { height: 72px; width: auto; transition: height .3s var(--ease); }
+.is-stuck .header-inner { height: 70px; }
+.is-stuck .brand img { height: 58px; }
+.main-nav > ul { display: flex; gap: 2px; align-items: center; }
+.main-nav a.nav-link { display: flex; align-items: center; gap: 4px; padding: 10px 11px; font-size: .9rem; font-weight: 600; color: var(--navy); white-space: nowrap; position: relative; }
+.main-nav a.nav-link::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 3px; height: 2px; background: var(--grad-brand); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.main-nav a.nav-link:hover::after, .main-nav a.nav-link[aria-current=page]::after { transform: scaleX(1); }
+.main-nav a.nav-link:hover, .main-nav a.nav-link[aria-current=page] { color: var(--primary); }
+.nav-link .ico { width: 1em; transition: transform .25s; }
+.has-mega:hover .nav-link .ico, .has-mega.is-open .nav-link .ico { transform: rotate(180deg); }
+.sub-toggle { display: none; }
+.mega { position: absolute; left: 0; right: 0; top: 100%; padding-top: 1px; visibility: hidden; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .3s var(--ease), visibility .25s; }
+.has-mega:hover .mega, .has-mega:focus-within .mega { visibility: visible; opacity: 1; transform: none; }
+.has-mega.is-dismissed .mega { visibility: hidden; opacity: 0; }
+.mega-inner { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)) 1.1fr; gap: 8px; padding: 22px; background: #fff; border: 1px solid var(--border); border-radius: 0 0 var(--r-lg) var(--r-lg); box-shadow: var(--shadow-lg); }
+.mega-link { display: flex; gap: 14px; padding: 14px; border-radius: 14px; transition: background-color .2s; }
+.mega-link:hover { background: var(--bg-light); }
+.mega-link > .ico { width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: var(--bg-light); color: var(--primary); transition: background-color .25s, color .25s, transform .25s; }
+.mega-link:hover > .ico { background: var(--primary); color: #fff; transform: rotate(-6deg); }
+.mega-link strong { display: block; color: var(--navy); font-size: .9rem; }
+.mega-link small { display: block; color: var(--text-2); font-size: .77rem; line-height: 1.45; margin-top: 3px; }
+.mega-promo { grid-column: 4; grid-row: 1 / span 3; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 20px; border-radius: var(--r); background: var(--grad-navy); color: #C9D8F5; }
+.mega-promo img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--r-sm); margin-bottom: auto; }
+.mega-promo strong { color: #fff; font-size: 1.15rem; line-height: 1.4; }
+.header-cta { display: flex; gap: 10px; align-items: center; }
+.header-phone { display: flex; align-items: center; gap: 10px; line-height: 1.25; padding-right: 16px; border-right: 1px solid var(--border); }
+.header-phone > .ico { width: 44px; height: 44px; padding: 12px; border-radius: 50% 50% 50% 4px; background: var(--bg-light); color: var(--primary); }
+.header-phone small { display: block; font-size: .7rem; color: var(--text-2); }
+.header-phone b { display: block; color: var(--navy); font-size: 1.08rem; font-weight: 800; white-space: nowrap; transition: color .2s; }
+.header-phone:hover b { color: var(--primary); }
+.nav-toggle { display: none; width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid var(--border); place-items: center; color: var(--navy); }
+
+/* CTA cuối trang + footer */
+.cta-band { position: relative; overflow: hidden; background: var(--grad-navy); color: #C9D8F5; min-height: 520px; display: flex; align-items: center; }
+.cta-media { position: absolute; top: 0; bottom: 0; right: 0; width: 66%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 46%); mask-image: linear-gradient(90deg, transparent, #000 46%); }
+.cta-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.cta-band .flake-mark { left: -140px; right: auto; top: auto; bottom: -140px; color: #9FD9F7; }
+.cta-band > .container { position: relative; padding-block: 72px calc(72px + clamp(20px, 4vw, 64px)); }
+.cta-text { max-width: 620px; }
+.cta-band .eyebrow { color: var(--secondary); }
+.cta-band h2 { color: #fff; max-width: 13em; font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.4rem); }
+.cta-phone { display: inline-block; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; color: #fff; margin: 14px 0 24px; letter-spacing: -.02em; }
+.cta-phone:hover { color: var(--secondary); }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.site-footer { position: relative; background: var(--navy-deep); color: #A9BCE2; padding-top: clamp(32px, 4vw, 56px); margin-top: clamp(44px, 7vw, 112px); font-size: .9rem; }
+.cta-band + .site-footer, main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; }
+.site-footer a.footer-logo { display: inline-block; background: #fff; border-radius: var(--r); padding: 10px 16px; margin-bottom: 18px; }
+.footer-logo img { height: 92px; width: auto; }
+.site-footer h2 { color: #fff; font-size: 1rem; letter-spacing: 0; margin-bottom: 18px; }
+.site-footer li { margin-bottom: 9px; }
+.site-footer a { color: #A9BCE2; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .2s, background-size .3s; }
+.site-footer a:hover { color: #fff; background-size: 100% 1px; }
+.footer-hotline { display: block; font-size: 2rem; font-weight: 800; color: #fff !important; margin-bottom: 12px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-block: 22px; font-size: .8rem; }
+.footer-bottom .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+
+/* Liên hệ nhanh */
+.quick-contact { position: fixed; right: 16px; bottom: 24px; z-index: 90; display: flex; flex-direction: column; gap: 10px; }
+.quick-contact > * { position: relative; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy); border: 1px solid var(--border); box-shadow: var(--shadow); transition: transform .25s var(--ease), background-color .25s, color .25s, opacity .25s, visibility .25s; }
+.quick-contact > *:hover { transform: scale(1.08); background: var(--primary); color: #fff; }
+.quick-contact .qc-call { background: var(--primary); color: #fff; border-color: transparent; }
+.qc-call::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--primary); animation: pulse 2.6s ease-out infinite; }
+.quick-contact span { position: absolute; right: calc(100% + 10px); white-space: nowrap; background: var(--navy); color: #fff; font-size: .78rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; opacity: 0; pointer-events: none; transform: translateX(6px); transition: opacity .2s, transform .2s; }
+.quick-contact > *:hover span, .quick-contact > *:focus-visible span { opacity: 1; transform: none; }
+.quick-contact .to-top { opacity: 0; visibility: hidden; }
+.quick-contact .to-top.is-visible { opacity: 1; visibility: visible; }
+.mobile-bar { display: none; }

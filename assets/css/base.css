@@ -1,0 +1,39 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+body { font-family: var(--font); font-size: var(--fs-body); line-height: 1.7; color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg, iframe { max-width: 100%; display: block; }
+img { height: auto; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-dark); }
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -.028em; line-height: 1.1; }
+h2 { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -.022em; }
+h3 { font-size: var(--fs-h3); }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+::selection { background: var(--secondary); color: var(--navy-deep); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Chặn khối trượt ngang (hiệu ứng) làm rộng trang trên di động */
+main { display: block; overflow-x: clip; }
+.skip-link { position: fixed; left: 12px; top: -80px; z-index: 300; background: var(--navy); color: #fff; padding: 10px 18px; border-radius: var(--r-sm); }
+.skip-link:focus { top: 12px; color: #fff; }
+.ico { width: 1.25em; height: 1.25em; flex: none; }
+.container { width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section); position: relative; }
+.bg-light { background: var(--bg-light); }
+.bg-navy { background: var(--grad-navy); color: #C9D8F5; }
+.bg-navy h2, .bg-navy h3 { color: #fff; }
+.muted { color: var(--text-2); }
+
+/* Hoạ tiết nhận diện: đường cong quỹ đạo và bông tuyết từ logo */
+.swoosh { position: absolute; left: 0; width: 100%; height: clamp(44px, 7vw, 112px); pointer-events: none; z-index: 2; }
+.swoosh path { vector-effect: non-scaling-stroke; fill: none; }
+.swoosh .sw-fill { fill: var(--sw-fill, #fff); }
+.swoosh .sw-line { stroke: var(--secondary); stroke-width: 3; }
+.swoosh .sw-thin { stroke: var(--primary); stroke-width: 1; opacity: .5; }
+.swoosh-hero { bottom: -1px; }
+.swoosh-footer { bottom: calc(100% - 1px); --sw-fill: var(--navy-deep); }
+.flake-mark { position: absolute; right: -90px; top: -90px; width: clamp(280px, 34vw, 480px); aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: .7; stroke-linecap: round; opacity: .12; pointer-events: none; }
