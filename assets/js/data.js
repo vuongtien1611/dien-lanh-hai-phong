@@ -18,6 +18,19 @@
 
   var services = [
     {
+      key: "may-giat", photo: "assets/images/ai/washer.webp", tips: ["Rút phích và khóa van cấp nước nếu máy rò nước.", "Ghi lại mã lỗi trên màn hình để báo cho thợ.", "Không cố mở cửa khi trong lồng còn nước."], slug: "sua-may-giat", icon: "washer",
+      name: "Sửa chữa máy giặt", tab: "Máy giặt", h1: "Sửa máy giặt tại Hải Phòng",
+      summary: "Sửa lỗi không vắt, không xả, rung lắc, báo mã lỗi và vệ sinh lồng.",
+      intro: [
+        "Máy giặt cửa trên và cửa trước có cấu tạo khác nhau, lỗi cũng khác nhau. Việc đọc đúng mã lỗi và kiểm tra cơ cấu truyền động giúp sửa đúng điểm, tránh thay linh kiện không cần thiết.",
+        "Kỹ thuật viên kiểm tra nguồn điện, đường cấp xả, giảm xóc, dây curoa và bo mạch theo từng triệu chứng."
+      ],
+      signs: ["Máy không vào nước hoặc không xả", "Không vắt, quần áo còn ướt sũng", "Rung lắc mạnh, di chuyển khỏi vị trí", "Hiện mã lỗi và dừng giữa chu trình", "Lồng giặt có mùi hôi, cặn bẩn", "Rò nước dưới chân máy"],
+      faults: [["Kẹt bơm xả, van cấp", "Máy đứng ở bước xả hoặc không vào nước."], ["Mòn giảm xóc, lệch chân", "Rung và ồn lớn khi vắt."], ["Đứt, chùng dây curoa", "Motor chạy nhưng lồng không quay."], ["Lỗi bo mạch, công tắc cửa", "Không khởi động hoặc dừng ngẫu nhiên."]],
+      items: [["Kiểm tra, chẩn đoán máy giặt", "Lần", "Đọc mã lỗi"], ["Vệ sinh lồng giặt", "Máy", "Cửa trên hoặc cửa trước"], ["Thay van cấp nước", "Cái", "Theo mã máy"], ["Thay motor, bơm xả", "Cái", "Theo mã máy"], ["Thay dây curoa", "Sợi", "Đúng kích thước"], ["Thay giảm xóc, ty treo", "Bộ", "Khắc phục rung lắc"], ["Thay bạc đạn, phớt lồng", "Bộ", "Tháo lồng"], ["Sửa bo mạch máy giặt", "Bo", "Tùy mức độ"]],
+      faq: [["Máy rung mạnh khi vắt do đâu?", "Có thể do đồ dồn một phía, máy kê chưa cân hoặc giảm xóc đã mòn."], ["Bao lâu nên vệ sinh lồng giặt?", "Khoảng 3 đến 6 tháng tùy tần suất giặt."], ["Máy báo lỗi thì nên làm gì?", "Ghi lại mã lỗi, tắt nguồn vài phút rồi thử lại. Nếu lỗi lặp lại, gửi mã lỗi khi đặt lịch."]]
+    },
+    {
       key: "dieu-hoa", photo: "assets/images/ai/hero-aircon.webp", tips: ["Tắt máy và ngắt aptomat nếu có mùi khét hoặc tiếng nổ lách tách.", "Có thể tự rửa lưới lọc, không xịt nước vào bo mạch.", "Không tự nạp gas hoặc tháo ống đồng."], slug: "sua-chua-dieu-hoa", icon: "airVent",
       name: "Sửa chữa, lắp đặt, bảo dưỡng điều hòa", tab: "Điều hòa", h1: "Sửa chữa điều hòa tại Hải Phòng",
       summary: "Vệ sinh, nạp gas, xử lý lỗi không lạnh, chảy nước và lắp đặt mới.",
@@ -29,19 +42,6 @@
       faults: [["Thiếu gas do rò rỉ", "Máy yếu lạnh, ống đồng đóng tuyết. Cần tìm và xử lý điểm rò trước khi nạp bổ sung."], ["Tắc đường thoát nước", "Nước tràn máng và chảy ngược vào phòng."], ["Bám bẩn dàn lạnh, dàn nóng", "Giảm lưu lượng gió, máy phải chạy lâu hơn."], ["Hỏng tụ, quạt hoặc bo mạch", "Máy không khởi động, quạt không quay hoặc báo mã lỗi."]],
       items: [["Kiểm tra, chẩn đoán lỗi điều hòa", "Lần", "Xác định nguyên nhân trước khi báo giá"], ["Vệ sinh, bảo dưỡng điều hòa treo tường", "Bộ", "Gồm dàn lạnh và dàn nóng"], ["Vệ sinh điều hòa âm trần, tủ đứng", "Bộ", "Theo công suất"], ["Nạp gas bổ sung", "Máy", "Theo loại gas và lượng nạp"], ["Xử lý rò rỉ gas", "Điểm", "Vật tư tính theo thực tế"], ["Thay tụ quạt, tụ máy nén", "Cái", "Theo thông số linh kiện"], ["Sửa bo mạch điều khiển", "Bo", "Tùy mức độ hư hỏng"], ["Xử lý chảy nước dàn lạnh", "Máy", "Thông tắc, chỉnh độ dốc"], ["Lắp đặt điều hòa mới", "Bộ", "Chưa gồm ống đồng, giá đỡ"], ["Tháo lắp, di chuyển vị trí", "Bộ", "Theo khoảng cách và độ cao"]],
       faq: [["Bao lâu nên vệ sinh điều hòa một lần?", "Gia đình sử dụng thông thường nên vệ sinh 3 đến 6 tháng một lần. Nơi dùng liên tục hoặc nhiều bụi nên rút ngắn chu kỳ."], ["Điều hòa thiếu lạnh có phải luôn do hết gas?", "Không. Lưới lọc bẩn, dàn nóng bí gió hay hỏng quạt cũng gây yếu lạnh. Cần đo kiểm trước khi nạp gas."], ["Có lắp đặt máy mua ở nơi khác không?", "Bạn có thể đặt lịch lắp đặt và ghi rõ loại máy, công suất, vị trí dự kiến để kỹ thuật viên chuẩn bị vật tư."]]
-    },
-    {
-      key: "binh-nong-lanh", photo: "assets/images/ai/water-heater.webp", tips: ["Ngắt aptomat của bình ngay khi thấy tê tay hoặc rò nước.", "Không bật lại nhiều lần khi thiết bị chống giật đã nhảy.", "Không tự mở nắp điện khi nguồn chưa được ngắt."], slug: "sua-binh-nong-lanh", icon: "heater",
-      name: "Sửa chữa bình nóng lạnh", tab: "Bình nóng lạnh", h1: "Sửa bình nóng lạnh tại Hải Phòng",
-      summary: "Khắc phục không nóng, rò điện, rò nước, thay thanh đốt và rơ le.",
-      intro: [
-        "Bình nóng lạnh làm việc trong môi trường nước và điện nên an toàn là ưu tiên hàng đầu. Cặn bám lâu ngày làm thanh đốt giảm hiệu suất, thanh magie mòn hết khiến lòng bình bị ăn mòn.",
-        "Kỹ thuật viên ngắt nguồn, kiểm tra cách điện, thanh đốt, rơ le và hệ thống chống giật trước khi đề xuất phương án."
-      ],
-      signs: ["Bật lâu nhưng nước không nóng", "Cầu dao chống giật nhảy liên tục", "Nước rò ở đáy bình hoặc đầu nối", "Nước ra có màu vàng đục, mùi tanh", "Bình kêu lục bục khi đun", "Đèn báo không sáng"],
-      faults: [["Cháy thanh đốt", "Nước không nóng dù đèn vẫn báo."], ["Hỏng rơ le nhiệt", "Nước quá nóng hoặc không ngắt đúng nhiệt độ."], ["Rò điện", "Nguy hiểm, cần ngừng sử dụng ngay và ngắt nguồn."], ["Đóng cặn, mòn thanh magie", "Tốn điện, giảm tuổi thọ lòng bình."]],
-      items: [["Kiểm tra, chẩn đoán bình nóng lạnh", "Lần", "Gồm kiểm tra rò điện"], ["Vệ sinh, xả cặn bình", "Bình", "Theo dung tích"], ["Thay thanh đốt", "Cái", "Theo mã bình"], ["Thay thanh magie", "Cái", "Theo dung tích"], ["Thay rơ le nhiệt", "Cái", "Linh kiện tương thích"], ["Xử lý rò nước đầu nối, van an toàn", "Điểm", "Vật tư theo thực tế"], ["Lắp đặt bình nóng lạnh", "Bộ", "Chưa gồm vật tư phụ"]],
-      faq: [["Aptomat chống giật nhảy thì có nên bật lại?", "Không nên bật lại nhiều lần. Hãy ngắt nguồn bình và gọi thợ kiểm tra cách điện."], ["Bao lâu nên vệ sinh bình?", "Thông thường 6 đến 12 tháng, tùy chất lượng nước tại nhà bạn."], ["Có cần tắt bình khi tắm không?", "Nên tắt bình trước khi tắm, kể cả khi đã có thiết bị chống giật."]]
     },
     {
       key: "tu-lanh", photo: "assets/images/ai/fridge.webp", tips: ["Hạn chế mở cửa để giữ lạnh cho thực phẩm.", "Chuyển thực phẩm dễ hỏng sang nơi giữ lạnh khác.", "Không dùng vật nhọn cạy đá trên dàn lạnh."], slug: "sua-tu-lanh", icon: "fridge",
@@ -57,56 +57,43 @@
       faq: [["Tủ đóng tuyết nhiều có tự xử lý được không?", "Bạn có thể rút điện để rã đông tạm thời. Không dùng vật nhọn cạy đá vì dễ thủng dàn. Nếu tuyết đóng lại nhanh, cần kiểm tra bộ xả đá."], ["Sau khi di chuyển tủ bao lâu thì cắm điện?", "Nên để tủ đứng ổn định vài giờ rồi mới cắm lại."], ["Có sửa tủ đông của cửa hàng không?", "Hãy gửi mô tả loại tủ, dung tích và tình trạng khi đặt lịch để được tư vấn."]]
     },
     {
-      key: "may-giat", photo: "assets/images/ai/washer.webp", tips: ["Rút phích và khóa van cấp nước nếu máy rò nước.", "Ghi lại mã lỗi trên màn hình để báo cho thợ.", "Không cố mở cửa khi trong lồng còn nước."], slug: "sua-may-giat", icon: "washer",
-      name: "Sửa chữa máy giặt", tab: "Máy giặt", h1: "Sửa máy giặt tại Hải Phòng",
-      summary: "Sửa lỗi không vắt, không xả, rung lắc, báo mã lỗi và vệ sinh lồng.",
+      key: "binh-nong-lanh", photo: "assets/images/ai/water-heater.webp", tips: ["Ngắt aptomat của bình ngay khi thấy tê tay hoặc rò nước.", "Không bật lại nhiều lần khi thiết bị chống giật đã nhảy.", "Không tự mở nắp điện khi nguồn chưa được ngắt."], slug: "sua-binh-nong-lanh", icon: "heater",
+      name: "Sửa chữa bình nóng lạnh", tab: "Bình nóng lạnh", h1: "Sửa bình nóng lạnh tại Hải Phòng",
+      summary: "Khắc phục không nóng, rò điện, rò nước, thay thanh đốt và rơ le.",
       intro: [
-        "Máy giặt cửa trên và cửa trước có cấu tạo khác nhau, lỗi cũng khác nhau. Việc đọc đúng mã lỗi và kiểm tra cơ cấu truyền động giúp sửa đúng điểm, tránh thay linh kiện không cần thiết.",
-        "Kỹ thuật viên kiểm tra nguồn điện, đường cấp xả, giảm xóc, dây curoa và bo mạch theo từng triệu chứng."
+        "Bình nóng lạnh làm việc trong môi trường nước và điện nên an toàn là ưu tiên hàng đầu. Cặn bám lâu ngày làm thanh đốt giảm hiệu suất, thanh magie mòn hết khiến lòng bình bị ăn mòn.",
+        "Kỹ thuật viên ngắt nguồn, kiểm tra cách điện, thanh đốt, rơ le và hệ thống chống giật trước khi đề xuất phương án."
       ],
-      signs: ["Máy không vào nước hoặc không xả", "Không vắt, quần áo còn ướt sũng", "Rung lắc mạnh, di chuyển khỏi vị trí", "Hiện mã lỗi và dừng giữa chu trình", "Lồng giặt có mùi hôi, cặn bẩn", "Rò nước dưới chân máy"],
-      faults: [["Kẹt bơm xả, van cấp", "Máy đứng ở bước xả hoặc không vào nước."], ["Mòn giảm xóc, lệch chân", "Rung và ồn lớn khi vắt."], ["Đứt, chùng dây curoa", "Motor chạy nhưng lồng không quay."], ["Lỗi bo mạch, công tắc cửa", "Không khởi động hoặc dừng ngẫu nhiên."]],
-      items: [["Kiểm tra, chẩn đoán máy giặt", "Lần", "Đọc mã lỗi"], ["Vệ sinh lồng giặt", "Máy", "Cửa trên hoặc cửa trước"], ["Thay van cấp nước", "Cái", "Theo mã máy"], ["Thay motor, bơm xả", "Cái", "Theo mã máy"], ["Thay dây curoa", "Sợi", "Đúng kích thước"], ["Thay giảm xóc, ty treo", "Bộ", "Khắc phục rung lắc"], ["Thay bạc đạn, phớt lồng", "Bộ", "Tháo lồng"], ["Sửa bo mạch máy giặt", "Bo", "Tùy mức độ"]],
-      faq: [["Máy rung mạnh khi vắt do đâu?", "Có thể do đồ dồn một phía, máy kê chưa cân hoặc giảm xóc đã mòn."], ["Bao lâu nên vệ sinh lồng giặt?", "Khoảng 3 đến 6 tháng tùy tần suất giặt."], ["Máy báo lỗi thì nên làm gì?", "Ghi lại mã lỗi, tắt nguồn vài phút rồi thử lại. Nếu lỗi lặp lại, gửi mã lỗi khi đặt lịch."]]
+      signs: ["Bật lâu nhưng nước không nóng", "Cầu dao chống giật nhảy liên tục", "Nước rò ở đáy bình hoặc đầu nối", "Nước ra có màu vàng đục, mùi tanh", "Bình kêu lục bục khi đun", "Đèn báo không sáng"],
+      faults: [["Cháy thanh đốt", "Nước không nóng dù đèn vẫn báo."], ["Hỏng rơ le nhiệt", "Nước quá nóng hoặc không ngắt đúng nhiệt độ."], ["Rò điện", "Nguy hiểm, cần ngừng sử dụng ngay và ngắt nguồn."], ["Đóng cặn, mòn thanh magie", "Tốn điện, giảm tuổi thọ lòng bình."]],
+      items: [["Kiểm tra, chẩn đoán bình nóng lạnh", "Lần", "Gồm kiểm tra rò điện"], ["Vệ sinh, xả cặn bình", "Bình", "Theo dung tích"], ["Thay thanh đốt", "Cái", "Theo mã bình"], ["Thay thanh magie", "Cái", "Theo dung tích"], ["Thay rơ le nhiệt", "Cái", "Linh kiện tương thích"], ["Xử lý rò nước đầu nối, van an toàn", "Điểm", "Vật tư theo thực tế"], ["Lắp đặt bình nóng lạnh", "Bộ", "Chưa gồm vật tư phụ"]],
+      faq: [["Aptomat chống giật nhảy thì có nên bật lại?", "Không nên bật lại nhiều lần. Hãy ngắt nguồn bình và gọi thợ kiểm tra cách điện."], ["Bao lâu nên vệ sinh bình?", "Thông thường 6 đến 12 tháng, tùy chất lượng nước tại nhà bạn."], ["Có cần tắt bình khi tắm không?", "Nên tắt bình trước khi tắm, kể cả khi đã có thiết bị chống giật."]]
     },
     {
-      key: "lo-vi-song", photo: "assets/images/services/lo-vi-song.webp", tips: ["Rút phích ngay khi thấy tia lửa hoặc mùi khét.", "Không tự tháo vỏ: tụ cao áp vẫn tích điện.", "Không bật lò khi cửa đóng không khớp."], slug: "sua-lo-vi-song", icon: "microwave",
-      name: "Sửa chữa lò vi sóng", tab: "Lò vi sóng", h1: "Sửa lò vi sóng tại Hải Phòng",
-      summary: "Lò không nóng, đánh lửa, đĩa không quay, liệt phím điều khiển.",
+      key: "ong-nuoc", photo: "assets/images/ai/plumbing.webp", focus: "92% 45%", tips: ["Khóa van tổng ngay khi ống vỡ hoặc rò mạnh.", "Ngắt điện khu vực bị nước tràn vào.", "Không đổ hóa chất thông tắc khi đang chờ thợ."], slug: "sua-ong-nuoc", icon: "wrench",
+      name: "Sửa chữa ống nước", tab: "Ống nước", h1: "Sửa ống nước tại Hải Phòng",
+      summary: "Sửa rò rỉ, vỡ ống, thay van, xử lý tắc và nước yếu.",
       intro: [
-        "Lò vi sóng có mạch cao áp còn tích điện ngay cả sau khi rút phích, vì vậy không nên tự tháo vỏ. Kỹ thuật viên có dụng cụ xả tụ và kiểm tra an toàn.",
-        "Sau khi sửa, lò được thử chức năng đun, hẹn giờ, khóa cửa trước khi bàn giao."
+        "Ống nước rò rỉ hoặc tắc nghẽn cần xử lý sớm để tránh thấm dột, hư hại nội thất và lãng phí nước. Dịch vụ gồm sửa chữa, thay phụ kiện, lắp đặt và cải tạo đường nước cho nhà ở, cửa hàng nhỏ.",
+        "Kỹ thuật viên kiểm tra nguồn gây lỗi, đề xuất vật tư phù hợp và thống nhất chi phí trước khi thi công."
       ],
-      signs: ["Lò chạy nhưng thức ăn không nóng", "Có tia lửa trong khoang lò", "Đĩa xoay không quay", "Phím bấm không ăn", "Cửa không đóng khớp", "Lò tắt đột ngột"],
-      faults: [["Hỏng nguồn phát sóng", "Lò quay, sáng đèn nhưng không sinh nhiệt."], ["Cháy tấm mica chắn sóng", "Đánh lửa, có mùi khét."], ["Hỏng motor đĩa", "Thức ăn nóng không đều."], ["Liệt bàn phím, lỗi công tắc cửa", "Không nhận lệnh hoặc không khởi động."]],
-      items: [["Kiểm tra, chẩn đoán lò vi sóng", "Lần", "Xả tụ an toàn"], ["Thay tấm mica chắn sóng", "Tấm", "Theo kích thước"], ["Thay motor đĩa xoay", "Cái", "Theo mã lò"], ["Thay cầu chì, diode cao áp", "Cái", "Linh kiện tương thích"], ["Thay nguồn phát sóng", "Cái", "Theo công suất"], ["Sửa bàn phím, bo điều khiển", "Bo", "Tùy mức độ"]],
-      faq: [["Lò đánh lửa có dùng tiếp được không?", "Nên ngừng dùng ngay, kiểm tra có đồ kim loại trong lò không và liên hệ thợ."], ["Lò đã cũ có nên sửa?", "Kỹ thuật viên sẽ so sánh chi phí linh kiện với giá trị thiết bị để bạn quyết định."], ["Có cần mang lò đến cơ sở?", "Tùy lỗi và khu vực. Hãy trao đổi qua hotline khi đặt lịch."]]
+      signs: ["Nước nhỏ giọt ở mối nối, đầu ống", "Vòi, van khóa không kín", "Nước chảy yếu ở một hoặc nhiều vòi", "Bồn rửa, thoát sàn rút nước chậm", "Vòi, bồn cầu rò rỉ", "Máy bơm chạy liên tục"],
+      faults: [["Hở mối nối, nứt ống", "Nước rò tại đầu nối hoặc thân ống."], ["Hỏng van, phụ kiện", "Khóa không kín, nước nhỏ giọt liên tục."], ["Tắc đường thoát", "Nước rút chậm, trào ngược."], ["Đóng cặn đường ống, hỏng bơm", "Nước yếu, bơm không tự ngắt hoặc không lên nước."]],
+      items: [["Kiểm tra sự cố đường nước", "Lần", "Khảo sát tại nhà"], ["Sửa rò rỉ, vỡ ống nước", "Điểm", "Vật tư theo thực tế"], ["Thay van, phụ kiện đường ống", "Cái", "Theo kích thước ống"], ["Thông tắc bồn rửa, thoát sàn", "Điểm", "Theo tình trạng"], ["Xử lý nước yếu", "Điểm", "Theo nguyên nhân"], ["Lắp đặt, cải tạo hệ thống nước", "Gói", "Khảo sát, báo theo khối lượng"], ["Lắp đặt, sửa máy bơm nước", "Máy", "Theo loại bơm"], ["Lắp thiết bị vệ sinh", "Bộ", "Chưa gồm thiết bị"]],
+      faq: [["Ống nước bị vỡ thì làm gì trước?", "Khóa van tổng, ngắt điện khu vực bị nước tràn vào rồi gọi hotline để được hướng dẫn."], ["Nước yếu có phải do đường ống không?", "Có thể do đóng cặn, van mở chưa hết, rò rỉ hoặc máy bơm. Cần kiểm tra để xác định đúng nguyên nhân."], ["Có nhận cải tạo toàn bộ hệ thống nước không?", "Hãy gửi mô tả công trình để được khảo sát và báo phương án."]]
     },
     {
-      key: "gia-dung", photo: "assets/images/services/gia-dung.webp", tips: ["Rút phích thiết bị trước khi kiểm tra bên ngoài.", "Không dùng tiếp khi dây nguồn nóng hoặc nứt.", "Ghi lại hãng, model và biểu hiện lỗi."], slug: "sua-thiet-bi-gia-dung", icon: "plug",
-      name: "Sửa chữa thiết bị điện gia dụng", tab: "Thiết bị gia dụng", h1: "Sửa thiết bị điện gia dụng tại Hải Phòng",
-      summary: "Bếp từ, quạt điện, máy hút mùi, máy lọc nước, nồi cơm điện.",
+      key: "ro-ri-am", photo: "assets/images/services/ro-ri-am.webp", focus: "60% 40%", tips: ["Khóa van tổng khi tường, sàn thấm nhanh.", "Ghi lại số đồng hồ nước khi đã khóa hết vòi.", "Không tự đục tường khi chưa xác định điểm rò."], slug: "sua-ro-ri-am", icon: "droplets",
+      name: "Sửa chữa rò rỉ âm", tab: "Rò rỉ âm", h1: "Sửa rò rỉ âm tại Hải Phòng",
+      summary: "Dò tìm điểm rò trong tường, sàn, hạn chế đục phá.",
       intro: [
-        "Các thiết bị nhỏ trong nhà như bếp từ, quạt, máy hút mùi hay nồi cơm điện đều có thể sửa chữa nếu xác định đúng lỗi, giúp bạn tiết kiệm so với mua mới.",
-        "Khi đặt lịch, hãy ghi tên thiết bị, hãng và biểu hiện lỗi để kỹ thuật viên chuẩn bị dụng cụ phù hợp."
+        "Ống nước đi ngầm trong tường, dưới sàn khi bị rò rất khó nhìn thấy, chỉ lộ ra qua vết thấm, nền ẩm hoặc hóa đơn nước tăng. Xác định đúng vị trí trước khi sửa giúp hạn chế đục phá.",
+        "Kỹ thuật viên dùng thiết bị dò âm thanh để khoanh vùng điểm rò, trao đổi phương án và chi phí trước khi mở tường hoặc sàn."
       ],
-      signs: ["Thiết bị không lên nguồn", "Chạy yếu, nóng bất thường", "Có mùi khét hoặc khói", "Phát tiếng ồn lạ", "Báo mã lỗi liên tục", "Nút điều khiển không phản hồi"],
-      faults: [["Đứt cầu chì, hỏng dây nguồn", "Thiết bị mất nguồn hoàn toàn."], ["Hỏng tụ, kẹt bạc quạt", "Quạt quay yếu hoặc không quay."], ["Lỗi mạch công suất bếp từ", "Bếp báo lỗi, không nhận nồi."], ["Tắc lõi, hỏng bơm máy lọc", "Nước chảy yếu hoặc máy chạy không ngừng."]],
-      items: [["Kiểm tra, chẩn đoán thiết bị", "Lần", "Theo từng loại"], ["Sửa bếp từ, bếp hồng ngoại", "Máy", "Tùy lỗi"], ["Sửa quạt điện, quạt trần", "Cái", "Tụ, bạc, mô tơ"], ["Sửa, vệ sinh máy hút mùi", "Máy", "Theo kiểu máy"], ["Thay lõi, sửa máy lọc nước", "Máy", "Lõi tính riêng"], ["Sửa nồi cơm điện, ấm siêu tốc", "Cái", "Linh kiện tương thích"]],
-      faq: [["Thiết bị nào được nhận sửa?", "Phổ biến là bếp từ, quạt, máy hút mùi, máy lọc nước, nồi cơm. Thiết bị khác hãy gọi để xác nhận."], ["Có linh kiện cho hàng nhập khẩu không?", "Một số linh kiện cần đặt trước. Kỹ thuật viên sẽ thông báo sau khi kiểm tra."], ["Sửa tại nhà hay tại cơ sở?", "Tùy thiết bị và lỗi, được thống nhất khi tiếp nhận."]]
-    },
-    {
-      key: "dien-nuoc", photo: "assets/images/services/dien-nuoc.webp", tips: ["Ngắt aptomat tổng khi có mùi khét hoặc tia lửa.", "Khóa van tổng khi đường ống rò mạnh.", "Giữ trẻ em tránh xa khu vực ẩm có điện."], slug: "sua-dien-nuoc", icon: "wrench",
-      name: "Sửa chữa điện nước dân dụng", tab: "Điện nước dân dụng", h1: "Sửa chữa điện nước dân dụng tại Hải Phòng",
-      summary: "Chập điện, mất điện cục bộ, rò nước, tắc ống, lắp thiết bị.",
-      intro: [
-        "Sự cố điện nước cần xử lý nhanh để tránh cháy nổ, thấm dột và hư hại nội thất. Dịch vụ bao gồm sửa chữa, thay mới và lắp đặt cho nhà ở, cửa hàng nhỏ.",
-        "Kỹ thuật viên kiểm tra nguồn gây lỗi, đề xuất vật tư phù hợp và thống nhất trước khi thi công."
-      ],
-      signs: ["Aptomat nhảy thường xuyên", "Ổ cắm nóng, có mùi khét", "Một khu vực mất điện", "Tường ẩm, thấm, hóa đơn nước tăng", "Vòi, bồn cầu rò rỉ", "Máy bơm chạy liên tục"],
-      faults: [["Chập, quá tải đường dây", "Aptomat ngắt, dây dẫn nóng."], ["Rò rỉ đường ống âm", "Thấm tường, đồng hồ nước quay khi không dùng."], ["Tắc đường thoát", "Nước rút chậm, trào ngược."], ["Hỏng phao, máy bơm", "Bơm không tự ngắt hoặc không lên nước."]],
-      items: [["Kiểm tra sự cố điện, nước", "Lần", "Khảo sát tại nhà"], ["Sửa chập, mất điện cục bộ", "Điểm", "Theo độ phức tạp"], ["Thay, lắp ổ cắm, công tắc, đèn", "Cái", "Chưa gồm thiết bị"], ["Thay aptomat", "Cái", "Theo dòng định mức"], ["Sửa rò rỉ đường ống nước", "Điểm", "Vật tư theo thực tế"], ["Thông tắc bồn rửa, thoát sàn", "Điểm", "Theo tình trạng"], ["Lắp đặt, sửa máy bơm nước", "Máy", "Theo loại bơm"], ["Lắp thiết bị vệ sinh", "Bộ", "Chưa gồm thiết bị"]],
-      faq: [["Có mùi khét ở ổ điện thì làm gì?", "Ngắt aptomat tổng ngay, không chạm vào ổ cắm và gọi thợ."], ["Làm sao biết đường ống âm bị rò?", "Khóa hết các vòi và quan sát đồng hồ nước. Nếu đồng hồ vẫn quay, nên đặt lịch kiểm tra."], ["Có nhận lắp mới toàn bộ hệ thống không?", "Hãy gửi mô tả công trình để được khảo sát và báo phương án."]]
+      signs: ["Tường, trần loang ẩm hoặc bong sơn", "Nền nhà ẩm, gạch bị phồng", "Hóa đơn nước tăng bất thường", "Đồng hồ nước quay khi không dùng", "Có tiếng nước chảy trong tường", "Máy bơm tự chạy dù không mở vòi"],
+      faults: [["Nứt, thủng ống âm tường", "Tường loang ẩm, sơn bong theo vệt."], ["Hở mối nối dưới sàn", "Nền ẩm, gạch phồng hoặc rỗng."], ["Rò đường ống nhà vệ sinh", "Thấm xuống trần tầng dưới."], ["Ống cũ, lão hóa", "Rò nhiều điểm, sửa chỗ này lại rò chỗ khác."]],
+      items: [["Kiểm tra, dò tìm điểm rò rỉ", "Lần", "Dùng thiết bị dò âm thanh"], ["Sửa ống rò âm tường", "Điểm", "Vật tư theo thực tế"], ["Sửa ống rò âm sàn", "Điểm", "Theo độ sâu, vị trí"], ["Xử lý rò rỉ đường ống nhà vệ sinh", "Điểm", "Theo tình trạng"], ["Thay đoạn ống hỏng", "Mét", "Theo loại ống"], ["Hoàn trả bề mặt sau khi sửa", "Điểm", "Chưa gồm gạch, vật liệu"]],
+      faq: [["Làm sao biết đường ống âm bị rò?", "Khóa hết các vòi và quan sát đồng hồ nước. Nếu đồng hồ vẫn quay, nên đặt lịch kiểm tra."], ["Có phải đục tường không?", "Điểm rò được khoanh vùng trước để chỉ mở đúng vị trí cần sửa. Phạm vi cụ thể được trao đổi với bạn trước khi làm."], ["Rò rỉ nhẹ có cần sửa ngay không?", "Nên sửa sớm vì nước ngấm lâu ngày làm hỏng sơn, gạch và có thể ảnh hưởng đường điện âm tường."]]
     }
   ];
 
@@ -123,7 +110,7 @@
   var posts = [
     { slug: "khi-nao-can-ve-sinh-dieu-hoa", title: "Khi nào cần vệ sinh điều hòa? 6 dấu hiệu dễ nhận biết", category: "Bảo dưỡng thiết bị", date: "2026-12-08", image: "aircon-maintenance", service: "dieu-hoa",
       excerpt: "Gió yếu, mùi ẩm hay nước nhỏ giọt là những tín hiệu máy đang cần được làm sạch.",
-      body: [["h2", "Vì sao điều hòa nhanh bẩn"], ["p", "Dàn lạnh hút không khí trong phòng liên tục. Bụi, sợi vải và hơi ẩm bám lại trên lưới lọc và lá nhôm, tạo điều kiện cho nấm mốc phát triển. Ở vùng ven biển, độ ẩm cao làm quá trình này diễn ra nhanh hơn."], ["h2", "Sáu dấu hiệu cần chú ý"], ["ul", ["Gió thổi ra yếu dù đã chọn mức quạt cao", "Có mùi ẩm mốc khi mới bật máy", "Nước nhỏ giọt ở dàn lạnh", "Phòng lâu mát hơn trước", "Tiếng ồn lớn hơn bình thường", "Tiền điện tăng khi thói quen dùng không đổi"]], ["img", "aircon-cleaning", "Kỹ thuật viên đo kiểm thiết bị điện lạnh (ảnh minh họa)"], ["h2", "Bạn có thể tự làm gì"], ["p", "Tháo lưới lọc rửa bằng nước sạch, để khô tự nhiên rồi lắp lại, khoảng 2 đến 4 tuần một lần trong mùa dùng nhiều. Việc làm sạch dàn trao đổi nhiệt, máng nước và dàn nóng nên để thợ thực hiện vì liên quan đến điện và làm việc trên cao."], ["h2", "Chu kỳ bảo dưỡng gợi ý"], ["p", "Gia đình: 3 đến 6 tháng một lần. Cửa hàng, văn phòng dùng liên tục: nên kiểm tra thường xuyên hơn."]] },
+      body: [["h2", "Vì sao điều hòa nhanh bẩn"], ["p", "Dàn lạnh hút không khí trong phòng liên tục. Bụi, sợi vải và hơi ẩm bám lại trên lưới lọc và lá nhôm, tạo điều kiện cho nấm mốc phát triển. Ở vùng ven biển, độ ẩm cao làm quá trình này diễn ra nhanh hơn."], ["h2", "Sáu dấu hiệu cần chú ý"], ["ul", ["Gió thổi ra yếu dù đã chọn mức quạt cao", "Có mùi ẩm mốc khi mới bật máy", "Nước nhỏ giọt ở dàn lạnh", "Phòng lâu mát hơn trước", "Tiếng ồn lớn hơn bình thường", "Tiền điện tăng khi thói quen dùng không đổi"]], ["img", "aircon-cleaning", "Kỹ thuật viên đo kiểm thiết bị điện lạnh"], ["h2", "Bạn có thể tự làm gì"], ["p", "Tháo lưới lọc rửa bằng nước sạch, để khô tự nhiên rồi lắp lại, khoảng 2 đến 4 tuần một lần trong mùa dùng nhiều. Việc làm sạch dàn trao đổi nhiệt, máng nước và dàn nóng nên để thợ thực hiện vì liên quan đến điện và làm việc trên cao."], ["h2", "Chu kỳ bảo dưỡng gợi ý"], ["p", "Gia đình: 3 đến 6 tháng một lần. Cửa hàng, văn phòng dùng liên tục: nên kiểm tra thường xuyên hơn."]] },
     { slug: "cai-dat-nhiet-do-dieu-hoa-tiet-kiem-dien", title: "Cài đặt điều hòa thế nào để vừa mát vừa tiết kiệm điện", category: "Tiết kiệm điện", date: "2026-11-27", image: "aircon-energy", service: "dieu-hoa",
       excerpt: "Chênh lệch nhiệt độ hợp lý, đóng kín phòng và giữ máy sạch là ba việc quan trọng nhất.",
       body: [["h2", "Chọn nhiệt độ hợp lý"], ["p", "Mức 26 đến 28°C phù hợp với đa số gia đình. Đặt quá thấp khiến máy nén chạy lâu và cơ thể dễ sốc nhiệt khi ra ngoài."], ["h2", "Kết hợp quạt"], ["p", "Quạt giúp không khí lạnh lan đều, bạn có thể đặt nhiệt độ cao hơn một chút mà vẫn dễ chịu."], ["h2", "Hạn chế thất thoát nhiệt"], ["ul", ["Đóng kín cửa, kéo rèm phía nắng", "Không đặt dàn nóng ở nơi bí gió", "Hạn chế bật tắt liên tục trong thời gian ngắn", "Vệ sinh lưới lọc định kỳ"]]] },
@@ -168,36 +155,30 @@
   ];
 
   var reviews = [1, 2, 3, 4, 5].map(function (i) {
-    var s = ["Điều hòa", "Máy giặt", "Tủ lạnh", "Bình nóng lạnh", "Điện nước"][i - 1];
+    var s = ["Điều hòa", "Máy giặt", "Tủ lạnh", "Bình nóng lạnh", "Ống nước"][i - 1];
     return { name: "Khách hàng minh họa " + i, area: "Hải Phòng", stars: 5, service: s,
       text: "Nội dung mẫu để trình bày bố cục đánh giá về dịch vụ " + s.toLowerCase() + ". Phản hồi thật của khách hàng sẽ được cập nhật tại đây.", demo: true };
   });
 
-  var galleryCats = ["Điều hòa", "Bình nóng lạnh", "Tủ lạnh, tủ đông", "Máy giặt", "Lò vi sóng", "Thiết bị gia dụng", "Điện nước", "Đội ngũ"];
+  var galleryCats = ["Máy giặt", "Điều hòa", "Tủ lạnh, tủ đông", "Bình nóng lạnh", "Ống nước", "Rò rỉ âm", "Đội ngũ"];
   var gallery = [
-    ["assets/images/ai/hero-aircon.webp", 0, "Vệ sinh lưới lọc điều hòa"],
-    ["aircon-cleaning", 0, "Đo kiểm thiết bị điện lạnh"],
-    ["assets/images/ai/washer.webp", 3, "Sửa chữa máy giặt tại nhà"],
+    ["assets/images/ai/hero-aircon.webp", 1, "Vệ sinh lưới lọc điều hòa"],
+    ["aircon-cleaning", 1, "Đo kiểm thiết bị điện lạnh"],
+    ["assets/images/ai/washer.webp", 0, "Sửa chữa máy giặt tại nhà"],
     ["freezer-repair", 2, "Kỹ thuật viên kiểm tra tủ đông"],
-    ["electrical-outlet", 6, "Thao tác với ổ điện trong nhà"],
-    ["assets/images/ai/team.webp", 7, "Trao đổi phương án sửa chữa"],
-    ["assets/images/ai/water-heater.webp", 1, "Kiểm tra bình nóng lạnh"],
-    ["microwave-repair", 4, "Kiểm tra lò vi sóng"],
-    ["plumbing-repair", 6, "Kỹ thuật viên thao tác với đường ống"],
-    ["appliance-repair", 5, "Sửa chữa thiết bị gia dụng nhỏ"],
+    ["assets/images/services/ro-ri-am.webp", 5, "Dò tìm điểm rò rỉ trong tường"],
+    ["assets/images/ai/team.webp", 6, "Trao đổi phương án sửa chữa"],
+    ["assets/images/ai/water-heater.webp", 3, "Kiểm tra bình nóng lạnh"],
+    ["assets/images/ai/plumbing.webp", 4, "Sửa ống nước dưới bồn rửa", "85% 50%"],
+    ["plumbing-repair", 4, "Kỹ thuật viên thao tác với đường ống"],
+    ["washer-laundry", 0, "Máy giặt cửa trước trong gia đình"],
     ["assets/images/ai/fridge.webp", 2, "Đo kiểm tủ lạnh"],
-    ["aircon-unit", 0, "Điều hòa treo tường trong nhà"],
-    ["aircon-gauges", 0, "Đo kiểm hệ thống điều hòa"],
-    ["laundry-room", 1, "Bình nóng lạnh và máy giặt trong khu giặt"],
+    ["aircon-unit", 1, "Điều hòa treo tường trong nhà"],
+    ["aircon-gauges", 1, "Đo kiểm hệ thống điều hòa"],
+    ["laundry-room", 3, "Bình nóng lạnh và máy giặt trong khu giặt"],
     ["freezer-interior", 2, "Ngăn đông tủ lạnh"],
-    ["washer-laundry", 3, "Máy giặt cửa trước trong gia đình"],
-    ["microwave-kitchen", 4, "Lò vi sóng trên bàn bếp"],
-    ["microwave-interior", 4, "Lò vi sóng trong bếp hiện đại"],
-    ["coffee-repair", 5, "Kiểm tra máy pha cà phê"],
-    ["hood-kitchen", 5, "Máy hút mùi trong bếp"],
-    ["electrician-wiring", 6, "Kỹ thuật viên làm việc với dây điện"],
-    ["faucet-parts", 6, "Vòi nước và dụng cụ lắp đặt"]
-  ].map(function (g) { return { image: g[0], category: galleryCats[g[1]], title: g[2], demo: true }; });
+    ["faucet-parts", 4, "Vòi nước và dụng cụ lắp đặt"]
+  ].map(function (g) { return { image: g[0], category: galleryCats[g[1]], title: g[2], focus: g[3] }; });
 
   var data = { config: config, services: services, branches: branches, categories: categories, posts: posts, faqs: faqs, process: process, values: values, reviews: reviews, gallery: gallery, galleryCats: galleryCats };
 

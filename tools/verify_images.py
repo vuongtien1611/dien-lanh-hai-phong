@@ -60,9 +60,9 @@ for name in re.findall(r'\["([a-z][a-z0-9-]+)", \d, "', data):
 for name in re.findall(r'image: "([a-z0-9-]+)"', data):
     if not (ROOT / "assets/images/blog" / f"{name}.webp").is_file():
         errors.append(f"post data: missing {name}.webp")
-for key in re.findall(r'key: "([a-z0-9-]+)"', data):
-    if not (ROOT / "assets/images/services" / f"{key}.webp").is_file():
-        errors.append(f"service data: missing {key}.webp")
+for photo in re.findall(r'photo: "([^"]+)"', data):
+    if not (ROOT / photo).is_file():
+        errors.append(f"service data: missing {photo}")
 
 if errors:
     print("\n".join(errors))

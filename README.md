@@ -10,7 +10,7 @@ Mở trực tiếp `index.html`, hoặc chạy máy chủ tĩnh (khuyến nghị
 Cần Internet để tải phông Be Vietnam Pro (Google Fonts) và bản đồ Google. Các thư viện khác nằm sẵn trong `assets/vendor/`.
 
 ## Các trang
-Trang chủ, Giới thiệu, Dịch vụ (và 7 trang chi tiết trong `dich-vu/`), Bảng báo giá, Hệ thống cơ sở, Chi tiết cơ sở (`?id=1..8`), Tin tức, Chi tiết tin (`?id=<slug>`), Liên hệ – Đặt lịch, Chính sách bảo hành, Chính sách bảo mật, 404.
+Trang chủ, Giới thiệu, Dịch vụ (và 6 trang chi tiết trong `dich-vu/`), Bảng báo giá, Hệ thống cơ sở, Chi tiết cơ sở (`?id=1..8`), Tin tức, Chi tiết tin (`?id=<slug>`), Liên hệ – Đặt lịch, Chính sách bảo hành, Chính sách bảo mật, 404.
 
 ## Sửa nội dung
 - Toàn bộ dữ liệu (hotline, Zalo, dịch vụ, bảng giá, cơ sở, bài viết, FAQ, đánh giá, thư viện ảnh) ở `assets/js/data.js`.

@@ -25,7 +25,7 @@
 
   --container: 1320px;
   --gutter: clamp(16px, 3.5vw, 40px);
-  --section: clamp(56px, 7.5vw, 120px);
+  --section: clamp(40px, 5vw, 76px);
 
   --r-sm: 8px;
   --r: 12px;
@@ -36,4 +36,5 @@
   --leaf: clamp(56px, 8vw, 120px);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --header-h: 86px;
+  --top-offset: 127px;
 }

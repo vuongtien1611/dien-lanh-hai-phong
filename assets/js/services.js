@@ -5,7 +5,7 @@
   var box = $("[data-service-browser]");
   if (!box) return;
   var fold = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d"); };
-  var groups = { "dieu-hoa": "lanh", "binh-nong-lanh": "lanh", "tu-lanh": "lanh", "may-giat": "gia-dung", "lo-vi-song": "gia-dung", "gia-dung": "gia-dung", "dien-nuoc": "dien-nuoc" };
+  var groups = { "may-giat": "lanh", "dieu-hoa": "lanh", "tu-lanh": "lanh", "binh-nong-lanh": "lanh", "ong-nuoc": "nuoc", "ro-ri-am": "nuoc" };
   var search = $("[data-service-search]", box), group = "";
   var text = {};
   D.data.services.forEach(function (s) {

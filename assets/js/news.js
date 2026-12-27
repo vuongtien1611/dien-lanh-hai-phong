@@ -59,7 +59,7 @@
       $("[data-a-body]").innerHTML = "<p><strong>" + e(p.excerpt) + "</strong></p>" + p.body.map(function (b) {
         if (b[0] === "h2") return '<h2 id="muc-' + ++n + '">' + e(b[1]) + "</h2>";
         if (b[0] === "ul") return "<ul>" + b[1].map(function (x) { return "<li>" + e(x) + "</li>"; }).join("") + "</ul>";
-        if (b[0] === "img") return '<figure><img loading="lazy" src="' + D.img(b[1], "gallery", D.base) + '" alt="' + e(b[2]) + '" width="800" height="600"><figcaption>' + e(b[2]) + " (ảnh minh họa)</figcaption></figure>";
+        if (b[0] === "img") return '<figure><img loading="lazy" src="' + D.img(b[1], "gallery", D.base) + '" alt="' + e(b[2]) + '" width="800" height="600"><figcaption>' + e(b[2]) + "</figcaption></figure>";
         return "<p>" + e(b[1]) + "</p>";
       }).join("");
       var rel = posts.filter(function (x) { return x !== p; }).sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); }).slice(0, 3);

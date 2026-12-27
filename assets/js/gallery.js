@@ -24,6 +24,8 @@
         img.src = items[i].dataset.full;
         img.alt = items[i].dataset.title;
         cap.textContent = items[i].dataset.title + " · " + (i + 1) + "/" + items.length;
+        // nạp sẵn ảnh kế bên để chuyển không bị trễ
+        [1, -1].forEach(function (d) { new Image().src = items[(i + d + items.length) % items.length].dataset.full; });
       }
       show(0);
       m.el.addEventListener("click", function (ev) { var b = ev.target.closest("[data-step]"); if (b) show(+b.dataset.step); });

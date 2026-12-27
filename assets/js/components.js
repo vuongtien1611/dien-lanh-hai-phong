@@ -94,9 +94,9 @@
 
   D.galleryItem = function (g, i, base) {
     var src = D.esc(D.img(g.image, "gallery", base));
-    return '<button type="button" class="g-item g-' + i + ' media" data-cat="' + D.esc(g.category) + '" data-full="' + src + '" data-title="' + D.esc(g.title) + (g.demo ? " (ảnh minh họa)" : "") + '">' +
-      '<img loading="lazy" src="' + src + '" alt="' + D.esc(g.title) + (g.demo ? " – minh họa" : "") + '" width="800" height="600">' +
-      "<span><b>" + D.esc(g.title) + "</b><small>" + D.esc(g.category) + (g.demo ? " · Minh họa" : "") + "</small></span></button>";
+    return '<button type="button" class="g-item g-' + i + ' media" data-cat="' + D.esc(g.category) + '" data-full="' + src + '" data-title="' + D.esc(g.title) + '">' +
+      '<img loading="lazy" src="' + src + '" alt="' + D.esc(g.title) + '" width="800" height="600"' + (g.focus ? ' style="object-position:' + g.focus + '"' : "") + ">" +
+      "<span><b>" + D.esc(g.title) + "</b><small>" + D.esc(g.category) + "</small></span></button>";
   };
 
   D.faqList = function (items, id) {

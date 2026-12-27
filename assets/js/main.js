@@ -125,6 +125,29 @@
     });
   }
 
+  /* Banner trang chủ: tự chuyển mỗi 3 giây, có nút tạm dừng */
+  if (window.Swiper && $(".banner-swiper")) {
+    var banner = new window.Swiper(".banner-swiper", {
+      loop: true, speed: reduce ? 0 : 700, a11y: { enabled: true, prevSlideMessage: "Banner trước", nextSlideMessage: "Banner tiếp theo" },
+      autoplay: reduce ? false : { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true },
+      keyboard: { enabled: true },
+      navigation: { prevEl: ".bn-prev", nextEl: ".bn-next" },
+      pagination: { el: ".bn-dots", clickable: true, bulletElement: "button" }
+    });
+    /* Trang tải xong thì nạp sẵn ảnh các slide còn lại để chuyển slide không bị trống ảnh */
+    var preload = function () { $$(".hero-slide img").forEach(function (i) { i.loading = "eager"; }); };
+    if (document.readyState === "complete") preload(); else window.addEventListener("load", preload);
+    var pauseBtn = $("[data-pause]");
+    if (pauseBtn) {
+      if (reduce) { pauseBtn.hidden = true; }
+      pauseBtn.addEventListener("click", function () {
+        var paused = pauseBtn.classList.toggle("is-paused");
+        if (paused) banner.autoplay.stop(); else banner.autoplay.start();
+        pauseBtn.setAttribute("aria-label", paused ? "Tiếp tục tự chuyển banner" : "Tạm dừng tự chuyển banner");
+      });
+    }
+  }
+
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* Ảnh lỗi: thay bằng logo trên nền nhạt */

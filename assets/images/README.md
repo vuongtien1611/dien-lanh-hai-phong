@@ -7,7 +7,7 @@
 | Thư mục | Nội dung | Vị trí đang dùng |
 | --- | --- | --- |
 | `ai/` | 6 ảnh tạo bằng AI (xem [AI-IMAGES.md](AI-IMAGES.md)) | Hero trang chủ, giới thiệu, đặt lịch, CTA cuối trang, hero trang con, 4 nhóm dịch vụ |
-| `services/` | Ảnh theo nhóm dịch vụ | Lò vi sóng, thiết bị gia dụng, điện nước |
+| `services/` | Ảnh theo nhóm dịch vụ | Rò rỉ âm (`ro-ri-am.webp`, cắt từ `banner/sieu-am.jpg`); các ảnh khác không còn dùng |
 | `gallery/` | Ảnh thao tác và thiết bị | Thư viện ảnh, trang chi tiết dịch vụ, bài viết |
 | `branches/` | 3 ảnh công việc trung tính | Trang chi tiết cơ sở |
 | `blog/` | 6 ảnh đúng chủ đề | Thẻ tin tức và trang bài viết |
@@ -24,4 +24,4 @@ Thư mục `hero/`, `about/`, `cta/` và một số ảnh trong `gallery/`, `ser
 3. Ảnh mặt tiền và khu tiếp nhận của từng cơ sở, kèm địa chỉ xác thực. Thay toàn bộ ảnh `branches/`. Hiện tại các ảnh ở đó chỉ là ảnh công việc, không giả làm mặt tiền.
 4. Ảnh khách hàng hoặc ảnh đính kèm đánh giá chỉ dùng khi khách hàng đồng ý. Các đánh giá hiện là nội dung mẫu và dùng chữ cái đại diện, không dùng ảnh chân dung người lạ để minh chứng cho phản hồi giả.
 
-Khi có ảnh chính thức, cập nhật đường dẫn trong `tools/build.mjs` hoặc `assets/js/data.js`, bỏ nhãn `Ảnh minh họa` ở đúng vị trí, rồi chạy `node tools/build.mjs`. Chạy `python tools/verify_images.py` để kiểm tra các đường dẫn và kích thước tệp.
+Khi có ảnh chính thức, cập nhật đường dẫn trong `tools/build.mjs` hoặc `assets/js/data.js`, rồi chạy `node tools/build.mjs`. Chạy `python tools/verify_images.py` để kiểm tra các đường dẫn và kích thước tệp.

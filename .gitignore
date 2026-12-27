@@ -1,0 +1,10 @@
+# Tài liệu nội bộ: không đưa lên repo công khai
+CLAUDE.md
+PROJECT_STATUS.md
+TODO.md
+CHANGELOG.md
+DU-LIEU-CON-THIEU.md
+
+__pycache__/
+.env
+.env.*

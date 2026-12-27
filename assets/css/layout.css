@@ -31,8 +31,8 @@
 .mega-link:hover > .ico { background: var(--primary); color: #fff; transform: rotate(-6deg); }
 .mega-link strong { display: block; color: var(--navy); font-size: .9rem; }
 .mega-link small { display: block; color: var(--text-2); font-size: .77rem; line-height: 1.45; margin-top: 3px; }
-.mega-promo { grid-column: 4; grid-row: 1 / span 3; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 20px; border-radius: var(--r); background: var(--grad-navy); color: #C9D8F5; }
-.mega-promo img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--r-sm); margin-bottom: auto; }
+.mega-promo { grid-column: 4; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 20px; border-radius: var(--r); background: var(--grad-navy); color: #C9D8F5; }
+.mega-promo img { width: 100%; aspect-ratio: 5/2; object-position: 50% 25%; object-fit: cover; border-radius: var(--r-sm); margin-bottom: auto; }
 .mega-promo strong { color: #fff; font-size: 1.15rem; line-height: 1.4; }
 .header-cta { display: flex; gap: 10px; align-items: center; }
 .header-phone { display: flex; align-items: center; gap: 10px; line-height: 1.25; padding-right: 16px; border-right: 1px solid var(--border); }
@@ -49,7 +49,6 @@
 .cta-band .flake-mark { left: -140px; right: auto; top: auto; bottom: -140px; color: #9FD9F7; }
 .cta-band > .container { position: relative; padding-block: 72px calc(72px + clamp(20px, 4vw, 64px)); }
 .cta-text { max-width: 620px; }
-.cta-band .eyebrow { color: var(--secondary); }
 .cta-band h2 { color: #fff; max-width: 13em; font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.4rem); }
 .cta-phone { display: inline-block; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; color: #fff; margin: 14px 0 24px; letter-spacing: -.02em; }
 .cta-phone:hover { color: var(--secondary); }

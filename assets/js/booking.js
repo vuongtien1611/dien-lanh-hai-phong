@@ -10,7 +10,7 @@
   }
 
   function fillItems(form, service, item) {
-    var sel = form.elements.item;
+    var sel = form.elements.namedItem("item");
     sel.innerHTML = '<option value="">Chưa rõ, cần kiểm tra</option>' + D.data.prices.filter(function (p) { return p.service === service; }).map(function (p) {
       return '<option value="' + p.id + '">' + D.esc(p.name) + "</option>";
     }).join("");
