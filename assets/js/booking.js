@@ -97,7 +97,7 @@
         fillItems(form, form.elements.service.value);
         $$("[aria-invalid]", form).forEach(function (el) { el.removeAttribute("aria-invalid"); });
         status.className = "form-status ok";
-        status.innerHTML = "<strong>Biểu mẫu hợp lệ, " + D.esc(name) + ".</strong><br>Đây là bản trình diễn nên yêu cầu <b>chưa được gửi</b> đến trung tâm. Để đặt lịch thật, vui lòng gọi <a href=\"tel:" + D.data.config.phone + '">' + D.data.config.phoneText + "</a>.";
+        status.innerHTML = "<strong>Biểu mẫu hợp lệ, " + D.esc(name) + ".</strong><br>Đây là bản trình diễn nên yêu cầu <b>chưa được gửi</b> đến trung tâm và thông tin <b>không được lưu</b>. Để đặt lịch thật, vui lòng gọi <a href=\"tel:" + D.data.config.phone + '">' + D.data.config.phoneText + "</a>.";
         D.toast("Đã mô phỏng gửi biểu mẫu (chưa gửi đến trung tâm).");
       }, 900);
     });

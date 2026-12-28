@@ -19,6 +19,26 @@
     return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : "";
   };
 
+  // Tiêu đề trang: kèm thương hiệu khi còn vừa 60 ký tự.
+  D.pageTitle = function (name) {
+    var full = name + " | Điện Lạnh Hải Phòng";
+    return full.length <= 60 ? full : name;
+  };
+
+  // Trang chi tiết dùng chung một tệp HTML: đặt lại tiêu đề, mô tả và địa chỉ chính thức theo ?id=.
+  D.setHead = function (title, desc, id) {
+    var set = function (selector, attr, value) { var el = document.querySelector(selector); if (el && value) el.setAttribute(attr, value); };
+    document.title = title;
+    set('meta[property="og:title"]', "content", title);
+    set('meta[name="description"]', "content", desc);
+    set('meta[property="og:description"]', "content", desc);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical || !id) return;
+    var url = canonical.getAttribute("href").split("?")[0] + "?id=" + encodeURIComponent(id);
+    ["link[rel=\"canonical\"]", "link[hreflang=\"vi\"]", "link[hreflang=\"x-default\"]"].forEach(function (s) { set(s, "href", url); });
+    set('meta[property="og:url"]', "content", url);
+  };
+
   // Ảnh chụp đã tối ưu trong assets/images; đường dẫn đầy đủ vẫn được hỗ trợ.
   D.img = function (name, folder, base) {
     var v = String(name || "");
@@ -77,7 +97,7 @@
   D.postCard = function (p, base, big) {
     var e = D.esc, url = base + "chi-tiet-tin-tuc.html?id=" + encodeURIComponent(p.slug);
     return '<article class="post-card' + (big ? " post-feature" : "") + '" data-reveal>' +
-      '<a class="post-media media" href="' + url + '" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + e(D.img(p.image, "blog", base)) + '" alt="" width="800" height="600"></a>' +
+      '<a class="post-media media" href="' + url + '" tabindex="-1" aria-hidden="true"><img loading="lazy" src="' + e(D.img(p.image, "blog", base)) + '" alt="' + e(p.title) + '" width="800" height="600"></a>' +
       '<div class="post-body"><p class="post-meta"><span>' + e(p.category) + '</span><time datetime="' + e(p.date) + '">' + D.fmtDate(p.date) + "</time></p>" +
       '<h3><a href="' + url + '">' + e(p.title) + "</a></h3><p>" + e(p.excerpt) + "</p>" +
       '<a class="link-arrow" href="' + url + '" aria-label="Đọc bài: ' + e(p.title) + '">Đọc bài' + D.icon("arrow") + "</a></div></article>";

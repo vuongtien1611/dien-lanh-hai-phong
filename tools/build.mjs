@@ -1,5 +1,5 @@
 // Sinh toàn bộ trang HTML tĩnh từ assets/js/data.js. Chạy: node tools/build.mjs
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 import "../assets/js/data.js";
 import "../assets/js/icons.js";
 import "../assets/js/components.js";
@@ -19,6 +19,13 @@ const NAV = [
 
 const BUILD = Date.now().toString(36);
 
+/* src kèm srcset khi có bản nhỏ (tools/responsive_images.py). Ảnh trong khung cắt cover: khai 900px để máy thường lấy bản 960, máy nét cao lấy bản gốc. */
+function img(base, path, sizes = "900px") {
+  const small = path.replace(/\.webp$/, "-w960.webp");
+  const srcset = existsSync(new URL(small, ROOT)) ? ` srcset="${base}${small} 960w, ${base}${path} 1920w" sizes="${sizes}"` : "";
+  return `src="${base}${path}"${srcset}`;
+}
+
 /* ---------- Khung trang ---------- */
 function header(base, active) {
   const mega = services.map((s) => `<a class="mega-link" href="${base}dich-vu/${s.slug}.html">${icon(s.icon)}<span><strong>${esc(s.name)}</strong><small>${esc(s.summary)}</small></span></a>`).join("");
@@ -27,7 +34,7 @@ function header(base, active) {
     if (id !== "services") return `<li>${link}</li>`;
     return `<li class="has-mega">${link}<button type="button" class="sub-toggle" aria-expanded="false" aria-label="Mở danh sách dịch vụ">${icon("down")}</button>
       <div class="mega"><div class="container"><div class="mega-inner">${mega}
-      <div class="mega-promo"><img loading="lazy" src="${base}assets/images/ai/team-sm.webp" alt="" width="1024" height="576"><strong>Chưa rõ thiết bị hỏng ở đâu?</strong><span>Mô tả triệu chứng, kỹ thuật viên sẽ kiểm tra và tư vấn.</span><button type="button" class="btn btn-light btn-sm" data-book>Đặt lịch kiểm tra${icon("arrow")}</button></div></div></div></div></li>`;
+      <div class="mega-promo"><img loading="lazy" src="${base}assets/images/ai/team-sm.webp" alt="Ảnh minh họa: kỹ thuật viên trao đổi công việc" width="1024" height="576"><strong>Chưa rõ thiết bị hỏng ở đâu?</strong><span>Mô tả triệu chứng, kỹ thuật viên sẽ kiểm tra và tư vấn.</span><button type="button" class="btn btn-light btn-sm" data-book>Đặt lịch kiểm tra${icon("arrow")}</button></div></div></div></div></li>`;
   }).join("\n");
   return `<a class="skip-link" href="#main">Bỏ qua đến nội dung</a>
 <div class="topbar"><div class="container">
@@ -35,7 +42,7 @@ function header(base, active) {
   <ul><li class="t-hide"><a href="${base}chinh-sach-bao-hanh.html">Chính sách bảo hành</a></li><li>${icon("phone")}Hotline: <a href="tel:${C.phone}">${C.phoneText}</a></li>${C.social.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("")}</ul>
 </div></div>
 <header class="site-header"><div class="container header-inner">
-  <a class="brand" href="${base}index.html"><img src="${base}assets/images/logo/logo.webp" alt="Điện Lạnh Hải Phòng – Trang chủ" width="480" height="381"></a>
+  <a class="brand" href="${base}index.html"><img src="${base}assets/images/logo/logo.webp" srcset="${base}assets/images/logo/logo-320.webp 320w, ${base}assets/images/logo/logo.webp 480w" sizes="92px" alt="Điện Lạnh Hải Phòng – Trang chủ" width="480" height="381"></a>
   <nav class="main-nav" id="main-nav" aria-label="Menu chính"><ul>${items}</ul></nav>
   <div class="header-cta">
     <a class="header-phone" href="tel:${C.phone}">${icon("phone")}<span><small>Hotline</small><b>${C.phoneText}</b></span></a>
@@ -47,7 +54,7 @@ function header(base, active) {
 
 function footer(base) {
   return `<footer class="site-footer">${swoosh("swoosh-footer")}<div class="container footer-grid">
-  <div><a class="footer-logo" href="${base}index.html"><img loading="lazy" src="${base}assets/images/logo/logo.webp" alt="Logo Điện Lạnh Hải Phòng" width="480" height="381"></a>
+  <div><a class="footer-logo" href="${base}index.html"><img loading="lazy" src="${base}assets/images/logo/logo.webp" srcset="${base}assets/images/logo/logo-320.webp 320w, ${base}assets/images/logo/logo.webp 480w" sizes="120px" alt="Logo Điện Lạnh Hải Phòng" width="480" height="381"></a>
     <p>Sửa chữa, lắp đặt, bảo dưỡng thiết bị điện lạnh, sửa ống nước và rò rỉ âm tại Hải Phòng.</p></div>
   <div><h2>Dịch vụ</h2><ul>${services.map((s) => `<li><a href="${base}dich-vu/${s.slug}.html">Sửa ${esc(s.tab.toLowerCase())}</a></li>`).join("")}</ul></div>
   <div><h2>Liên kết nhanh</h2><ul>${NAV.map(([, l, u]) => `<li><a href="${base}${u}">${l}</a></li>`).join("")}</ul></div>
@@ -86,22 +93,24 @@ function page({ file, title, desc, active, body, crumbs, schema = [], scripts = 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">${absBase ? `\n<script>if (location.protocol !== "file:") document.write('<base href="/">')</script>` : ""}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ""}${C.siteUrl ? `<link rel="canonical" href="${url}">\n` : ""}<meta property="og:type" content="${og}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}${C.siteUrl && !noindex ? `<link rel="canonical" href="${url}">\n<link rel="alternate" hreflang="vi" href="${url}">\n<link rel="alternate" hreflang="x-default" href="${url}">\n` : ""}<meta property="og:type" content="${og}">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="${C.brand}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/assets/images/logo/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#081F5C">
-<link rel="icon" href="${base}assets/images/logo/favicon.png">
+<link rel="icon" href="${base}assets/images/logo/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="${base}assets/images/logo/favicon-96.png">
 <link rel="apple-touch-icon" href="${base}assets/images/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 ${swiper ? `<link rel="stylesheet" href="${base}assets/vendor/swiper-bundle.min.css">\n` : ""}${["variables", "base", "components", "layout", "pages", "animations", "responsive"].map((n) => `<link rel="stylesheet" href="${base}assets/css/${n}.css?v=${BUILD}">`).join("\n")}
 <script>document.documentElement.classList.add("js")</script>
-${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>` : ""}
+${C.gaId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${C.gaId}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${C.gaId}")</script>\n` : ""}${graph.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>` : ""}
 </head>
 <body data-base="${base}">
 ${header(base, active)}
@@ -142,7 +151,7 @@ function pageHero(base, { crumbs, eyebrow, h1, lead, image, actions = "", h1Attr
 const heroButtons = (attrs = "") => `<button type="button" class="btn btn-primary" data-book ${attrs}>${icon("calendar")}Đặt lịch sửa chữa</button><a class="btn btn-outline" href="tel:${C.phone}">${icon("phone")}Gọi ${C.phoneText}</a>`;
 
 const svcCard = (base, s, i, h = "h3") => `<a class="svc-card" href="${base}dich-vu/${s.slug}.html" data-reveal style="--delay:${(i % 3) * 90}ms" data-svc="${s.key}">
-  <div class="media"><img loading="lazy" src="${base}${s.photo}" alt="Dịch vụ sửa ${esc(s.tab.toLowerCase())}" width="800" height="600"${s.focus ? ` style="object-position:${s.focus}"` : ""}></div>
+  <div class="media"><img loading="lazy" ${img(base, s.photo)} alt="Dịch vụ sửa ${esc(s.tab.toLowerCase())}" width="800" height="600"${s.focus ? ` style="object-position:${s.focus}"` : ""}></div>
   <div class="svc-body"><span class="svc-icon">${icon(s.icon)}</span><${h}>${esc(s.name)}</${h}><p>${esc(s.summary)}</p><span class="link-arrow">Xem chi tiết${icon("arrow")}</span></div></a>`;
 
 const timeline = () => `<ol class="timeline" data-timeline>${steps.map(([ic, t, d], i) => `<li class="step" data-reveal style="--delay:${i * 160}ms"><span class="step-ico">${icon(ic)}</span><span class="step-no" aria-hidden="true">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>`;
@@ -209,9 +218,9 @@ function heroSlideHtml(base, slide, index) {
   const w = slide.width || 1672, h = slide.height || 941;
   const [x, y, cw, ch] = slide.call;
   return `<div class="swiper-slide hero-slide">
-    <img class="hero-slide-bg" src="${src}-edge.webp" alt="" aria-hidden="true" width="160" height="90">
+    <img class="hero-slide-bg" src="${src}-edge.webp" alt="Nền banner ${slide.name.toLowerCase()}" aria-hidden="true" width="160" height="90">
     <div class="hero-slide-media">
-      <img src="${src}.webp" srcset="${src}-sm.webp 900w, ${src}.webp ${w}w" sizes="(max-width: 1100px) 100vw, 75vw" alt="${slide.alt}" width="${w}" height="${h}"${index ? ' loading="lazy"' : ' fetchpriority="high"'}>
+      <img src="${src}.webp" srcset="${src}-sm.webp 900w, ${src}-md.webp 1280w, ${src}.webp ${w}w" sizes="(max-width: 1100px) 100vw, 75vw" alt="${slide.alt}" width="${w}" height="${h}"${index ? ' loading="lazy"' : ' fetchpriority="high"'}>
       <button type="button" class="hero-slide-book" data-book data-service="${slide.key}" aria-label="Đặt lịch: ${slide.name}"></button>
       <a class="hero-slide-call" href="tel:${C.phone}" aria-label="Gọi ngay ${C.phoneText}" style="left:${x}%;top:${y}%;width:${cw}%;height:${ch}%"></a>
     </div>
@@ -220,8 +229,8 @@ function heroSlideHtml(base, slide, index) {
 
 page({
   file: "index.html", active: "home", swiper: true, scripts: ["pricing", "branches", "gallery"],
-  title: "Sửa chữa điện lạnh tại Hải Phòng | Điện Lạnh Hải Phòng – 0342 647 066",
-  desc: "Sửa chữa, lắp đặt, bảo dưỡng điều hòa, tủ lạnh, máy giặt, bình nóng lạnh, ống nước và rò rỉ âm tại Hải Phòng. Hệ thống 8 cơ sở. Hotline 0342 647 066.",
+  title: "Sửa chữa điện lạnh tại Hải Phòng | Gọi 0342 647 066",
+  desc: "Sửa máy giặt, điều hòa, tủ lạnh, bình nóng lạnh, ống nước, rò rỉ âm tại Hải Phòng. Hệ thống 8 cơ sở. Hotline 0342 647 066.",
   schema: [localBusiness()],
   body: (base) => `
 <section class="hero-slider" aria-roledescription="carousel" aria-label="Banner dịch vụ">
@@ -248,7 +257,7 @@ page({
 <section class="section about-section"><div class="container editorial">
   <div class="collage">
     <div class="media main" data-reveal="image"><img loading="lazy" src="${base}assets/images/ai/team.webp" alt="Hai kỹ thuật viên trao đổi phương án" width="1920" height="1080"></div>
-    <div class="media sub" data-reveal style="--delay:250ms"><img loading="lazy" src="${base}assets/images/ai/washer.webp" alt="Kỹ thuật viên sửa máy giặt" width="1920" height="1080"></div>
+    <div class="media sub" data-reveal style="--delay:250ms"><img loading="lazy" ${img(base, "assets/images/ai/washer.webp")} alt="Kỹ thuật viên sửa máy giặt" width="1920" height="1080"></div>
     <p class="tagline" data-reveal><b data-count="8">8</b><span>cơ sở tại<br>Hải Phòng</span></p>
   </div>
   <div data-reveal="right">
@@ -290,7 +299,7 @@ ${pageHero(base, { crumbs: aboutCrumbs, eyebrow: "Giới thiệu", h1: "Người
   <div data-reveal="left"><h2>Bắt đầu từ những sự cố rất đời thường</h2>
     <p class="prose-lead">Một chiếc điều hòa ngừng mát giữa trưa hè, bình nóng lạnh trục trặc ngày rét, đường ống rò rỉ lúc nửa đêm. Đó là những lúc gia đình cần một người thợ đến đúng hẹn, nói rõ lỗi và sửa đúng việc.</p>
     <p class="prose-lead">Điện Lạnh Hải Phòng được xây dựng quanh mong muốn đó. Biểu tượng bông tuyết và luồng gió trong logo nhắc đến công việc hằng ngày của chúng tôi: trả lại sự mát mẻ, ấm áp và an toàn cho ngôi nhà.</p></div>
-  <div class="media story-photo" data-reveal="image"><img loading="lazy" src="${base}assets/images/ai/water-heater.webp" alt="Kỹ thuật viên kiểm tra bình nóng lạnh" width="1920" height="1080" data-parallax="14"></div></div></section>
+  <div class="media story-photo" data-reveal="image"><img loading="lazy" ${img(base, "assets/images/ai/water-heater.webp")} alt="Kỹ thuật viên kiểm tra bình nóng lạnh" width="1920" height="1080" data-parallax="14"></div></div></section>
 <section class="section bg-light"><div class="container">${headPlain("Tầm nhìn, sứ mệnh và giá trị cốt lõi")}
   <div class="value-rows">${[["Tầm nhìn", "Trở thành địa chỉ quen thuộc về dịch vụ điện lạnh, ống nước mà các gia đình Hải Phòng nghĩ đến đầu tiên."], ["Sứ mệnh", "Giúp thiết bị trong nhà vận hành ổn định, an toàn và tiết kiệm bằng dịch vụ đúng kỹ thuật, dễ tiếp cận."], ["Trung thực", "Nói đúng tình trạng, chỉ đề xuất thay thế khi cần, thống nhất chi phí trước khi làm."], ["Cẩn thận", "Ngắt điện đúng quy trình, giữ gìn đồ đạc, dọn sạch khu vực sau khi sửa."], ["Trách nhiệm", "Ghi nhận phạm vi bảo hành rõ ràng và tiếp nhận phản hồi sau sửa chữa."]].map(([t, d]) => `<article data-reveal><h3>${t}</h3><p>${d}</p></article>`).join("")}</div></div></section>
 <section class="section"><div class="container">${headPlain("Năng lực doanh nghiệp", "Chúng tôi chỉ công bố những số liệu đã xác thực.")}
@@ -334,8 +343,8 @@ services.forEach((s, idx) => {
   }[s.key];
   page({
     file, active: "services", scripts: ["gallery"], crumbs,
-    title: `${s.h1} | Điện Lạnh Hải Phòng`,
-    desc: `${s.h1}: ${s.summary} Kiểm tra và báo giá trước khi sửa. Hotline ${C.phoneText}.`,
+    title: `${s.h1} – Báo giá trước khi sửa`,
+    desc: `${s.summary} Kiểm tra, báo giá trước khi sửa tại Hải Phòng. Hotline ${C.phoneText}.`,
     schema: [localBusiness(), { "@type": "Service", name: s.name, serviceType: s.name, areaServed: "Hải Phòng", provider: { "@id": SITE + "/#business" } }],
     body: (base) => `
 ${pageHero(base, { crumbs, eyebrow: "Dịch vụ sửa chữa", h1: s.h1, lead: s.summary + " Kỹ thuật viên kiểm tra, báo phương án và chi phí trước khi làm.", image: s.photo, actions: heroButtons(`data-service="${s.key}"`), focus: { "dieu-hoa": "68% 25%", "may-giat": "55% 25%", "tu-lanh": "50% 20%", "binh-nong-lanh": "55% 30%" }[s.key] || s.focus })}
@@ -366,7 +375,7 @@ ${bookingSection(base, { preset: { service: s.key }, title: `Đặt lịch sửa
 const priceCrumbs = [["Bảng báo giá", "bang-bao-gia.html"]];
 page({
   file: "bang-bao-gia.html", active: "price", scripts: ["pricing"], crumbs: priceCrumbs,
-  title: "Bảng báo giá sửa chữa điện lạnh tại Hải Phòng",
+  title: "Bảng báo giá sửa chữa điện lạnh, ống nước tại Hải Phòng",
   desc: "Tra cứu hạng mục sửa chữa điều hòa, tủ lạnh, máy giặt, bình nóng lạnh, ống nước, rò rỉ âm. Báo giá sau khi kiểm tra thực tế.",
   body: (base) => `
 ${pageHero(base, { crumbs: priceCrumbs, eyebrow: "Chi phí dịch vụ", h1: "Bảng báo giá sửa chữa", lead: "Tìm thiết bị, chọn hạng mục và đặt lịch. Chi phí cụ thể được báo sau khi kỹ thuật viên kiểm tra.", image: "assets/images/ai/washer.webp", focus: "55% 25%" })}
@@ -380,7 +389,7 @@ ${ctaSection(base)}`
 const brCrumbs = [["Hệ thống cơ sở", "he-thong-co-so.html"]];
 page({
   file: "he-thong-co-so.html", active: "branches", scripts: ["branches"], crumbs: brCrumbs,
-  title: "Hệ thống 8 cơ sở Điện Lạnh Hải Phòng",
+  title: "Hệ thống 8 cơ sở sửa chữa | Điện Lạnh Hải Phòng",
   desc: "Danh sách cơ sở Điện Lạnh Hải Phòng tại Dương Kinh, Kiến An và các khu vực đang cập nhật. Hotline 0342 647 066.",
   body: (base) => `
 ${pageHero(base, { crumbs: brCrumbs, eyebrow: "Mạng lưới phục vụ", h1: "Hệ thống 8 cơ sở tại Hải Phòng", lead: "Tìm cơ sở theo khu vực, xem bản đồ và đặt lịch tại nơi thuận tiện.", image: "assets/images/ai/water-heater.webp", focus: "45% 30%" })}
@@ -395,7 +404,7 @@ const bdCrumbs = [["Hệ thống cơ sở", "he-thong-co-so.html"], ["Chi tiết
 const b0 = branches[0];
 page({
   file: "chi-tiet-co-so.html", active: "branches", scripts: ["branches"], crumbs: bdCrumbs,
-  title: "Chi tiết cơ sở | Điện Lạnh Hải Phòng",
+  title: "Chi tiết cơ sở: địa chỉ, bản đồ | Điện Lạnh Hải Phòng",
   desc: "Thông tin cơ sở Điện Lạnh Hải Phòng: địa chỉ, hotline, dịch vụ cung cấp, bản đồ và đặt lịch.",
   body: (base) => `
 <div data-branch-detail>
@@ -440,7 +449,7 @@ const p0 = posts[0];
 const artCrumbs = [["Tin tức", "tin-tuc.html"], ["Bài viết", "chi-tiet-tin-tuc.html"]];
 page({
   file: "chi-tiet-tin-tuc.html", active: "news", scripts: ["news"], crumbs: artCrumbs, og: "article",
-  title: p0.title + " | Điện Lạnh Hải Phòng", desc: p0.excerpt,
+  title: D.pageTitle(p0.title), desc: p0.excerpt,
   schema: [{ "@type": "Article", headline: p0.title, datePublished: p0.date, image: SITE + `/assets/images/blog/${p0.image}.webp`, publisher: { "@type": "Organization", name: C.brand } }],
   body: (base) => `
 <div data-article>
@@ -479,10 +488,10 @@ ${faqSection(faqs, { cls: "bg-light" })}`
 });
 
 /* ---------- Chính sách ---------- */
-function legal(file, name, desc, sections) {
+function legal(file, name, desc, sections, title = D.pageTitle(name)) {
   const crumbs = [[name, file]];
   page({
-    file, crumbs, title: name + " | Điện Lạnh Hải Phòng", desc,
+    file, crumbs, title, desc,
     body: (base) => `${pageHero(base, { crumbs, eyebrow: "Chính sách", h1: name, lead: desc })}
 <section class="section"><div class="container legal prose"><p class="draft-note"><strong>Bản dự thảo.</strong> Nội dung cần được doanh nghiệp rà soát và xác nhận trước khi công bố chính thức.</p>
 ${sections.map(([t, ps]) => `<div data-reveal><h2>${t}</h2>${ps.map((p) => Array.isArray(p) ? `<ul>${p.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<p>${p}</p>`).join("")}</div>`).join("")}
@@ -494,7 +503,7 @@ legal("chinh-sach-bao-hanh.html", "Chính sách bảo hành", "Phạm vi, điề
   ["Thời hạn", ["Thời hạn khác nhau theo hạng mục và loại linh kiện, được thông báo trước khi sửa và ghi trên phiếu bàn giao."]],
   ["Trường hợp không áp dụng", [["Hư hỏng do thiên tai, ngập nước, sét, nguồn điện bất thường", "Thiết bị đã bị tự ý tháo lắp hoặc sửa bởi bên khác", "Hỏng ở bộ phận không nằm trong hạng mục đã sửa", "Không còn thông tin xác nhận lần sửa chữa"]]],
   ["Cách yêu cầu bảo hành", ["Gọi hotline, cung cấp số điện thoại đã đặt lịch, thiết bị và mô tả hiện tượng. Vui lòng giữ phiếu bàn giao."]]
-]);
+], "Chính sách bảo hành sửa chữa | Điện Lạnh Hải Phòng");
 legal("chinh-sach-bao-mat.html", "Chính sách bảo mật thông tin", "Cách chúng tôi thu thập, sử dụng và bảo vệ thông tin khách hàng.", [
   ["Thông tin thu thập", [["Họ tên, số điện thoại, địa chỉ sửa chữa", "Thiết bị, tình trạng hỏng hóc và thời gian mong muốn"]]],
   ["Mục đích sử dụng", ["Chỉ dùng để liên hệ, sắp xếp lịch, thực hiện sửa chữa và bảo hành."]],

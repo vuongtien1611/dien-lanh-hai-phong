@@ -24,7 +24,7 @@ Trang chủ, Giới thiệu, Dịch vụ (và 6 trang chi tiết trong `dich-vu/
 | Ảnh thật của doanh nghiệp (kỹ thuật viên, cơ sở, công việc) | Ảnh hiện tại (Pexels và ảnh tạo bằng AI trong `assets/images/ai/`) đều là ảnh minh họa. Xem các vị trí ưu tiên tại `assets/images/README.md`, sau đó đổi đường dẫn trong `build.mjs` hoặc `data.js` |
 | Địa chỉ 8 cơ sở | Sửa `branches`: `address`, `mapQuery`, `official: true`, thêm `lat`, `lng` nếu có |
 | Liên kết Zalo chính thức | `config.zaloUrl` |
-| Tên miền | `config.siteUrl` (dùng cho canonical, Open Graph, sitemap; hiện là `https://www.example.com`) |
+| Tên miền | `config.siteUrl` (dùng cho canonical, Open Graph, sitemap; hiện là địa chỉ GitHub Pages; đổi khi có tên miền riêng) |
 | Giờ làm việc, email, mạng xã hội | `config.workingHours`, `config.email`, `config.social` |
 | Bảng giá | Hạng mục là dữ liệu tham khảo, giá đang là "Liên hệ báo giá". Cần doanh nghiệp duyệt; điền `price` trong phần sinh `data.prices` |
 | Nội dung giới thiệu, FAQ, bài viết, 2 chính sách | Nội dung soạn mẫu, cần doanh nghiệp rà soát |

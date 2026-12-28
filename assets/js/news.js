@@ -43,8 +43,7 @@
     var p = posts.filter(function (x) { return x.slug === id; })[0] || posts[0];
     if (p !== posts[0]) {
       var n = 0, e = D.esc;
-      document.title = p.title + " | Điện Lạnh Hải Phòng";
-      $('meta[name="description"]').content = p.excerpt;
+      D.setHead(D.pageTitle(p.title), p.excerpt, p.slug);
       var ld = $('script[type="application/ld+json"]');
       if (ld) {
         var j = JSON.parse(ld.textContent);

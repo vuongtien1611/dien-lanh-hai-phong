@@ -8,7 +8,9 @@
     brand: "Điện Lạnh Hải Phòng",
     phone: "0342647066",
     phoneText: "0342 647 066",
-    siteUrl: "",              // Ví dụ: "https://tenmiencuaban.vn" (không có dấu / cuối)
+    // Địa chỉ chính thức (không có dấu / cuối): dùng cho canonical, sitemap, ảnh chia sẻ. Có tên miền riêng thì đổi ở đây.
+    siteUrl: "https://vuongtien1611.github.io/dien-lanh-hai-phong",
+    gaId: "",                 // Google Analytics 4, ví dụ "G-XXXXXXXXXX". Điền thì phải cập nhật chính sách bảo mật
     zaloUrl: "",              // Ví dụ: "https://zalo.me/xxxxxxxxxx" sau khi doanh nghiệp xác nhận
     googleMapsApiKey: "",     // Có khóa: bản đồ nhiều marker. Không có: bản đồ nhúng
     workingHours: "",         // Chỉ điền khi có giờ làm việc chính thức

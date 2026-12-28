@@ -106,7 +106,8 @@
   var detail = $("[data-branch-detail]");
   if (detail) {
     var b = byId(new URLSearchParams(location.search).get("id")) || list[0];
-    document.title = b.name + " | Điện Lạnh Hải Phòng";
+    var wanted = new URLSearchParams(location.search).get("id");
+    if (wanted) D.setHead(D.pageTitle(b.name), "", b.id);
     $("[data-bd-name] .mask > span").textContent = b.name;
     $(".breadcrumb li:last-child").textContent = b.name;
     $("[data-bd-address]").textContent = b.address;

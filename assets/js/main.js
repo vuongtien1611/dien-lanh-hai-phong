@@ -134,9 +134,16 @@
       navigation: { prevEl: ".bn-prev", nextEl: ".bn-next" },
       pagination: { el: ".bn-dots", clickable: true, bulletElement: "button" }
     });
-    /* Trang tải xong thì nạp sẵn ảnh các slide còn lại để chuyển slide không bị trống ảnh */
-    var preload = function () { $$(".hero-slide img").forEach(function (i) { i.loading = "eager"; }); };
-    if (document.readyState === "complete") preload(); else window.addEventListener("load", preload);
+    /* Nạp sẵn ảnh slide trước và slide kế tiếp: chuyển slide không trống ảnh, không tải cả sáu banner ngay lúc đầu */
+    var slideCount = $$(".hero-slide").length;
+    var preload = function () {
+      [-1, 0, 1].forEach(function (step) {
+        var k = (banner.realIndex + step + slideCount) % slideCount;
+        $$('.hero-slide[data-swiper-slide-index="' + k + '"] img').forEach(function (i) { i.loading = "eager"; });
+      });
+    };
+    var warm = function () { preload(); banner.on("slideChange", preload); };
+    if (document.readyState === "complete") warm(); else window.addEventListener("load", warm);
     var pauseBtn = $("[data-pause]");
     if (pauseBtn) {
       if (reduce) { pauseBtn.hidden = true; }

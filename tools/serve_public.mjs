@@ -37,10 +37,10 @@ function publicFile(url) {
   return TYPES[path.extname(file).toLowerCase()] ? file : null;
 }
 
-function send(res, status, file, head) {
+function send(res, status, file, head, https) {
   fs.readFile(file, (err, data) => {
     if (err) {
-      if (status === 200) return send(res, 404, path.join(ROOT, "404.html"), head);
+      if (status === 200) return send(res, 404, path.join(ROOT, "404.html"), head, https);
       res.writeHead(404);
       return res.end("Not Found");
     }
@@ -49,6 +49,8 @@ function send(res, status, file, head) {
       "Content-Length": data.length,
       "Cache-Control": "no-cache",
       "X-Content-Type-Options": "nosniff",
+      // Chỉ khi khách vào bằng HTTPS (cloudflared gửi X-Forwarded-Proto).
+      ...(https ? { "Strict-Transport-Security": "max-age=31536000" } : {}),
     });
     res.end(head ? undefined : data);
   });
@@ -62,6 +64,6 @@ http
       return res.end();
     }
     const file = publicFile(req.url || "/");
-    send(res, file ? 200 : 404, file || path.join(ROOT, "404.html"), head);
+    send(res, file ? 200 : 404, file || path.join(ROOT, "404.html"), head, req.headers["x-forwarded-proto"] === "https");
   })
   .listen(PORT, "127.0.0.1", () => console.log(`http://127.0.0.1:${PORT} -> ${ROOT}`));
