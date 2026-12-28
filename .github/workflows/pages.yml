@@ -24,13 +24,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Only what a visitor needs is published: pages and their assets. Tools, notes and source pictures are not.
+      - name: Collect public files
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site/dich-vu
+          cp ./*.html robots.txt sitemap.xml _site/
+          cp dich-vu/*.html _site/dich-vu/
+          cp -r assets _site/assets
+          find _site/assets -type f \( -name '*.md' -o -name '*.json' \) -delete
+          # The 404 page is served for any address: its links must start from the site's folder.
+          sed -i "s#<base href=\"/\">#<base href=\"${BASE_PATH%/}/\">#" _site/404.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
